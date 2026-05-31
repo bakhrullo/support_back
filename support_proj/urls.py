@@ -20,8 +20,8 @@ from django.urls import path, include
 from support_proj import settings
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('api/v1/', include("support_app.urls"))
+    path('project1/admin/', admin.site.urls),
+    path('project1/api/v1/', include("support_app.urls"))
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
