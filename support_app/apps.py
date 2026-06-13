@@ -5,3 +5,6 @@ class SupportAppConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'support_app'
     verbose_name = 'Управление'
+
+    def ready(self):
+        import support_app.signals

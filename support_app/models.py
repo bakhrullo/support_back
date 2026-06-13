@@ -12,6 +12,17 @@ class Base(models.Model):
         abstract = True
 
 
+class Region(Base):
+    name = models.CharField(max_length=100, verbose_name="Название")
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = "Регионы"
+        verbose_name_plural = "Регионы"
+
+
 class Brand(Base):
     name = models.CharField(max_length=100, verbose_name="Название")
     uniq = models.CharField(max_length=100, verbose_name="Буква или номер", unique=True)
@@ -31,6 +42,7 @@ class Agent(Base):
     is_boss = models.BooleanField(default=False, verbose_name="Дополнительный функционал")
     is_permission = models.BooleanField(default=False, verbose_name="Выходные дни")
     tg_id = models.BigIntegerField(unique=True, verbose_name="Telegram ID")
+    region = models.ForeignKey(Region, on_delete=models.SET_NULL, verbose_name="Регион", null=True, blank=True)
 
     def show_brand(self):
         return ",\n".join([g.name for g in self.brand.all()])
@@ -62,7 +74,7 @@ class Project(Base):
 
 
 class Contract(Base):
-    project = models.ForeignKey(Project, on_delete=models.SET_NULL,  null=True, blank=False, verbose_name="Проект")
+    project = models.ForeignKey(Project, on_delete=models.SET_NULL, null=True, blank=False, verbose_name="Проект")
     agent = models.ForeignKey(Agent, on_delete=models.SET_NULL, null=True, blank=False, verbose_name="Агент")
     inn = models.CharField(max_length=50, verbose_name="ИНН")
     firm = models.CharField(max_length=50, verbose_name="Название фирмы", null=True)
@@ -75,6 +87,18 @@ class Contract(Base):
     class Meta:
         verbose_name = "Контракт"
         verbose_name_plural = "Контракты"
+
+
+class Request(Base):
+    name = models.CharField(max_length=100, verbose_name="Имя")
+    tg_id = models.CharField(max_length=100, verbose_name="Телеграмм Айди")
+    city = models.ForeignKey(Region, on_delete=models.CASCADE, verbose_name="Город")
+    brand = models.ForeignKey(Brand, on_delete=models.CASCADE, verbose_name="Бренд")
+    status = models.BooleanField(default=False, verbose_name="Статус")
+
+    class Meta:
+        verbose_name = "Запросы на регестрацию"
+        verbose_name_plural = "Запросы на регестрацию"
 
 
 class Counter(Base):

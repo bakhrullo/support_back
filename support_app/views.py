@@ -53,6 +53,11 @@ class ProjectView(APIView):
         return Response(data=res, status=status.HTTP_200_OK)
 
 
+class ProjectsView(ListAPIView):
+    serializer_class = ProjectSerializer
+    queryset = Project.objects.all()
+
+
 class BrandView(ListAPIView):
     serializer_class = BrandSerializer
     queryset = Brand.objects.all()
@@ -78,3 +83,15 @@ class ContractListView(ListAPIView):
 
     def get_queryset(self):
         return Contract.objects.filter(agent__tg_id=self.request.query_params.get("id"))
+
+
+class RequestView(APIView):
+    def post(self, request):
+        Request.objects.create(name=request.data["name"], tg_id=request.data["tg_id"],
+                               city_id=request.data["city"], brand_id=request.data["project"])
+        return Response(data={"status": "Created"}, status=status.HTTP_200_OK)
+
+
+class RegionView(ListAPIView):
+    serializer_class = RegionSerializer
+    queryset = Region.objects.all()
